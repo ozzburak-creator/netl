@@ -1,0 +1,13 @@
+services:
+  netalertx:
+    container_name: netalertx
+    image: ghcr.io/jokob-sk/netalertx:latest
+    restart: unless-stopped
+    network_mode: "host"
+    volumes:
+      # ESKİ: config, db, logs ayrı ayrıydı (Hata sebebi)
+      # YENİ: Tek bir data klasörü
+      - ./data:/data
+    environment:
+      - TZ=Europe/Istanbul
+      - PORT=20211
